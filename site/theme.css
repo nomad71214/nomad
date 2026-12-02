@@ -372,6 +372,31 @@ html[data-theme="light"] .theme-btn .ic-moon { display: none; }
 /* 正文 */
 .prose { padding: 26px 0 10px; max-width: var(--maxw); }
 
+.is-note .prose {
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", var(--font-sans);
+}
+.is-note .prose :is(h1, h2, h3, h4, h5, h6) {
+  font-family: SimSun, "Songti SC", var(--font-serif);
+  font-weight: 700;
+}
+.is-note .prose .letter {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+.is-note .prose .katex-display {
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+@media (min-width: 861px) {
+  .is-note .prose > h1 + ul:has(> li > a[href^="#"]) {
+    columns: 2;
+    column-gap: 2rem;
+  }
+  .is-note .prose > h1 + ul:has(> li > a[href^="#"]) > li {
+    break-inside: avoid-column;
+  }
+}
+
 .prose h1 {
   margin: 0 0 22px;
   font-family: var(--font-serif);

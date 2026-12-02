@@ -298,8 +298,14 @@ def heading_ids(body, used=None):
     return re.sub(r'<h([1-6])>(.*?)</h\1>', repl, body, flags=re.S)
 
 
-def plain_text(path):
+def read_note_body(path):
     text = path.read_text(encoding='utf-8')
+    return re.sub(r'\A---[ \t]*\n[\s\S]*?^---[ \t]*(?:\n|\Z)', '',
+                  text, count=1, flags=re.M).lstrip('\n')
+
+
+def plain_text(path):
+    text = read_note_body(path)
     out = []
     for line in text.splitlines():
         s = line.strip()
@@ -470,7 +476,7 @@ def block_math(text):
 
 
 def build_note(n, prev_note, next_note, md):
-    body = md.render(block_math(n.path.read_text(encoding='utf-8')),
+    body = md.render(block_math(read_note_body(n.path)),
                      {'src_dir': n.path.parent, 'u': up(n.depth)})
     body = heading_ids(body)
     body = body.replace('<table>', '<div class="table-wrap"><table>').replace('</table>', '</table></div>')

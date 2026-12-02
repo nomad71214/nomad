@@ -146,6 +146,7 @@ def reflow_file(path, title):
     first, _, rest = text.partition('\n')
     if first.startswith('# ') and first[2:].strip() != title:
         text = '# ' + title + '\n' + rest
+    text = '---\ncssclasses:\n  - nomad-note\n---\n\n' + text
     io.open(path, 'w', encoding='utf-8', newline='\n').write(text)
     os.remove(tmp)
 

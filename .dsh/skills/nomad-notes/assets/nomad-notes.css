@@ -1,0 +1,86 @@
+:is(.markdown-preview-view, .markdown-source-view).nomad-note {
+  --font-text: "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --nomad-heading: SimSun, "Songti SC", "Noto Serif CJK SC", serif;
+  --nomad-letter: Georgia, Cambria, "Times New Roman", serif;
+  --h1-font: var(--nomad-heading);
+  --h2-font: var(--nomad-heading);
+  --h3-font: var(--nomad-heading);
+  --h4-font: var(--nomad-heading);
+  --h5-font: var(--nomad-heading);
+  --h6-font: var(--nomad-heading);
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --h5-weight: 700;
+  --h6-weight: 700;
+  --h1-color: var(--text-normal);
+  --h2-color: var(--text-normal);
+  --h3-color: var(--text-normal);
+  --h4-color: var(--text-normal);
+  --h5-color: var(--text-normal);
+  --h6-color: var(--text-normal);
+  font-family: var(--font-text);
+}
+
+.nomad-note.markdown-preview-view {
+  container-type: inline-size;
+}
+
+.nomad-note.markdown-preview-view :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--nomad-heading);
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.nomad-note.markdown-preview-view:has(h1) .inline-title,
+.nomad-note.markdown-preview-view .metadata-container:not(:has(.metadata-property:not([data-property-key="cssclasses"]))) {
+  display: none;
+}
+
+@container (min-width: 560px) {
+  .nomad-note.markdown-preview-view .markdown-preview-sizer > .el-h1 + .el-ul > ul:has(> li > a[data-href^="#"]) {
+    columns: 2;
+    column-gap: 2rem;
+  }
+}
+
+.nomad-note.markdown-preview-view .markdown-preview-sizer > .el-h1 + .el-ul > ul > li {
+  break-inside: avoid-column;
+}
+
+.nomad-note.markdown-preview-view mjx-container[display="true"],
+.nomad-note.markdown-preview-view .math-block,
+.nomad-note.markdown-source-view .math-block {
+  text-align: center !important;
+  margin-inline: auto;
+}
+
+.nomad-note.markdown-preview-view .math-block {
+  overflow-x: auto;
+}
+
+.nomad-note.markdown-preview-view :is(pre.language-letter, pre:has(> code.language-letter)) {
+  margin-block: .75em 1.1em;
+  padding: 0 0 0 1em;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.nomad-note.markdown-preview-view :is(pre.language-letter, pre:has(> code.language-letter)) code {
+  display: block;
+  max-width: 68ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--nomad-letter);
+  font-size: var(--font-text-size, 1rem);
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--text-normal);
+  background: transparent;
+}
+
+.nomad-note.markdown-preview-view :is(pre.language-letter, pre:has(> code.language-letter)) .copy-code-button {
+  display: none;
+}

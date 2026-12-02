@@ -32,6 +32,9 @@
 写入任何 Markdown 之前先读 `STYLES.md` 与 `.dsh/skills/markdown-format/SKILL.md`
 写完用 `.dsh/skills/markdown-format/scripts/check_style.py` 自检, 有问题必须修到 0
 
+新增, 总结, 补充或润色 NOMAD 笔记时, 先读 `.dsh/skills/nomad-notes/SKILL.md`
+课程, 论文与备忘笔记使用 `nomad-note` 样式, 目录, 公式和范文按该技能处理
+
 从教材 PDF 做笔记走 `textbook-to-notes`, 分对齐风格, 渲染, 写作, 补图四步
 笔记的版式细则在仓库根 `STYLES.md`
 
@@ -98,6 +101,7 @@ python .dsh/skills/pdf-page-image/scripts/render.py info "<pdf>"
 
 笔记提交后由 GitHub Pages 发布, 站点在 https://nomad71214.github.io/nomad/
 只有 push 到 main 才触发构建, 本地 commit 不会让网站变化
+每次总结并写入笔记后, 执行 `nomad-notes` 的网页版发布步骤
 
 推送与等构建用一条命令
 

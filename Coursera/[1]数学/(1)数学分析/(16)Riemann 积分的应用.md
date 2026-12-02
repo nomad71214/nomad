@@ -1,3 +1,8 @@
+---
+cssclasses:
+  - nomad-note
+---
+
 # Riemann 积分的应用
 
 - [知识点](#知识点)

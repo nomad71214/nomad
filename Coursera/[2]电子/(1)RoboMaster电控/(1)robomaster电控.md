@@ -1,3 +1,8 @@
+---
+cssclasses:
+  - nomad-note
+---
+
 # robomaster电控
 
 - [1 前言](#1%20前言)

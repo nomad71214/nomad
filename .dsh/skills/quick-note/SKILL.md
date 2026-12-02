@@ -34,8 +34,7 @@ user-invocable: true
    - 跑到 0 问题再往下走, 公式多的时候顺手在 Obsidian 里看一眼渲染
 5. 落库并提交
    - `git add` 后提交, 提交信息 `[yy/M/d H:mm] 新增 <标题>`
-   - 默认不 push, 等用户确认
-   - 用户说「推上去」或「同步」再 `git push origin main`
+   - 总结完成后按 `nomad-notes` 发布到网页版并检查线上笔记
 
 # 也可以走收件箱
 

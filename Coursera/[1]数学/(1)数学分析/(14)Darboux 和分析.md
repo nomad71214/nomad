@@ -1,3 +1,8 @@
+---
+cssclasses:
+  - nomad-note
+---
+
 # Darboux 和分析
 
 - [知识点](#知识点)
